@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor || Omer</title>
+</head>
+<style>
+    h2,
+    h3 {
+        text-align: center;
+        border-bottom: 2px black solid;
+    }
+    
+    #editor {
+        width: 98%;
+        height: 250px;
+        max-height: 80%;
+        border: indianred solid 1px;
+        border-radius: 12px;
+    }
+    
+    button {
+        width: 45%;
+        align-items: center;
+        align-content: space-between;
+        border: none;
+        border-radius: 12px;
+        height: 28px;
+        cursor: pointer;
+        margin-left: 16px;
+    }
+    
+    #btn1 {
+        background-color: rgb(231, 65, 65);
+        color: antiquewhite;
+    }
+    
+    #btn2 {
+        background-color: rgb(52, 52, 224);
+        color: aliceblue;
+    }
+    
+    #resualt {
+        width: max-content;
+        border: 1px gray solid;
+        text-align: center;
+    }
+</style>
+
+<body>
+    <h2>الرجاء ادخال الكود</h2>
+    <textarea name="text" id="editor"></textarea>
+    <button id="btn1">remove</button>
+    <button id="btn2">run</button>
+    <h3>resualt::النتيجه</h3>
+    <div id="resualt"></div>
+    <script>
+        let editor = document.getElementById('editor');
+        let remove = document.getElementById('btn1');
+        let run = document.getElementById('btn2');
+        let resualt = document.getElementById('resualt');
+        remove.addEventListener('click', () => {
+            resualt.innerHTML = '';
+            editor.value = '';
+        })
+        run.addEventListener('click', () => {
+            let res = editor.value.trim()
+            resualt.innerHTML = res;
+        })
+    </script>
+</body>
+
+</html>

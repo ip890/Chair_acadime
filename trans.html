@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Language Translator</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #4a98f7;
+        }
+        
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 500px;
+        }
+        
+        .wrapper {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 120px;
+            border: none;
+            outline: none;
+            resize: none;
+            padding: 10px;
+            font-size: 16px;
+        }
+        
+        .row {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #ccc;
+            padding: 10px;
+        }
+        
+        select {
+            padding: 5px;
+            font-size: 16px;
+        }
+        
+        button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            border: none;
+            background: #4a98f7;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="wrapper">
+
+            <textarea id="fromText" placeholder="Enter text"></textarea>
+
+            <textarea id="toText" placeholder="Translation" readonly></textarea>
+
+            <div class="row">
+
+                <select id="fromLang">
+<option value="ar">Arabic</option>
+<option value="en">English</option>
+<option value="fr">French</option>
+<option value="es">Spanish</option>
+</select>
+
+                <select id="toLang">
+<option value="en">English</option>
+<option value="ar">Arabic</option>
+<option value="fr">French</option>
+<option value="es">Spanish</option>
+</select>
+
+            </div>
+
+        </div>
+
+        <button onclick="translate()">Translate</button>
+
+    </div>
+
+    <script>
+        function translate() {
+
+            let text = document.getElementById("fromText").value
+            let from = document.getElementById("fromLang").value
+            let to = document.getElementById("toLang").value
+
+            let url = `https://api.mymemory.translated.net/get?q=${text}&langpair=${from}|${to}`
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+
+                    document.getElementById("toText").value =
+                        data.responseData.translatedText
+
+                })
+
+        }
+    </script>
+
+</body>
+
+</html>

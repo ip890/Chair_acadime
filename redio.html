@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>راديو مباشر</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            text-align: center;
+        }
+        /* NAVBAR */
+        
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            background: #1e293b;
+            padding: 15px;
+            flex-wrap: wrap;
+        }
+        
+        nav img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+        
+        nav h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        /* CONTAINER */
+        
+        .container {
+            padding: 40px 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+        /* RADIO CARD */
+        
+        .radio-card {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .radio-card h2 {
+            margin-top: 0;
+        }
+        /* BUTTON */
+        
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #22c55e;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            background: #16a34a;
+        }
+        /* STATUS */
+        
+        .status {
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+        /* RESPONSIVE */
+        
+        @media(max-width:600px) {
+            nav h1 {
+                font-size: 20px;
+            }
+            .radio-card {
+                padding: 20px;
+            }
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <img src="https://i.imgur.com/6VBx3io.png">
+        <h1>راديو البث المباشر</h1>
+    </nav>
+
+    <div class="container">
+
+        <div class="radio-card">
+
+            <h2>🎧 استمع للبث المباشر</h2>
+
+            <audio id="radio">
+<source src="https://stream.live.vc.bbcmedia.co.uk/bbc_radio_fourlw" type="audio/mpeg">
+</audio>
+
+            <button onclick="toggleRadio()" id="btn">
+تشغيل البث
+</button>
+
+            <div class="status" id="status">
+                البث متوقف
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        let radio = document.getElementById("radio")
+        let btn = document.getElementById("btn")
+        let statusText = document.getElementById("status")
+
+        function toggleRadio() {
+
+            if (radio.paused) {
+
+                radio.play()
+                btn.innerText = "إيقاف البث"
+                statusText.innerText = "🔴 البث يعمل الآن"
+
+            } else {
+
+                radio.pause()
+                btn.innerText = "تشغيل البث"
+                statusText.innerText = "البث متوقف"
+
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>
